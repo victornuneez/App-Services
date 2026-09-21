@@ -1,8 +1,6 @@
 # ServiYA! 🔧
 
-**Encontrá los mejores proveedores de servicios de Asunción.**
-
-ServiYA! conecta personas con proveedores verificados de forma rápida y segura. Sin intermediarios, sin comisiones ocultas.
+Sitio web estático de aprendizaje para consultar proveedores de servicios. Incluye una portada, listado con filtros, detalles de cada proveedor, componentes reutilizables de navegación y pie de página, y una página de registro
 
 🌐 **Demo en vivo:** [https://victornuneez.github.io/App-Services/](https://victornuneez.github.io/App-Services/)
 
@@ -73,18 +71,12 @@ App-Services/
 
 ## Cómo ejecutar localmente
 
-> ⚠️ El proyecto usa `fetch()` para cargar JSON y componentes HTML, por lo que necesitás un servidor local (no funciona abriendo el HTML directo desde el explorador de archivos).
+>  El proyecto usa `fetch()` para cargar JSON y componentes HTML, por lo que necesitás un servidor local (no funciona abriendo el HTML directo desde el explorador de archivos).
 
 **Con VS Code + Live Server:**
 1. Instalá la extensión [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
 2. Click derecho en `index.html` → *Open with Live Server*
 
-**Con Python:**
-```bash
-# Python 3
-python -m http.server 8000
-# Luego abrí http://localhost:8000
-```
 
 **Con Node.js:**
 ```bash
@@ -151,5 +143,5 @@ verificados en ServiYA. Albaniles, pintores, electricistas y más en Asunción."
 
 ## Autor
 
-**Victor Nuñez** — [@victornuneez](https://github.com/victornuneez)
+**Victor Nuñez**
 
