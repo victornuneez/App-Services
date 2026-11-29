@@ -118,7 +118,7 @@
     line-height: 1.5;
 }
 
-@media (max-with: 768px) {
+@media (max-width: 768px) {
     .hero {
         padding: 30px 15px;
         margin-top: 30px;
