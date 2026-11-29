@@ -96,7 +96,7 @@
 
 .button-back:hover {
     color: var(--text);
-    transition: 0.2 ease;
+    transition: 0.2s ease;
 }
 
 
@@ -125,3 +125,4 @@
     }
 
 }
+.provider-contact-note { color: var(--muted); line-height: 1.5; }
