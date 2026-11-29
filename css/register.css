@@ -48,3 +48,5 @@
 
     
 }
+.register > p { color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+.message-register { line-height: 1.5; }
