@@ -2,7 +2,7 @@
 
 Sitio web estático de aprendizaje que simula un catálogo de proveedores de servicios locales en Paraguay. Permite explorar recursos por categoría, consultar detalles y validar un formulario de registro demostrativo.
 
-[Demo en GitHub Pages](https://victornuneez.github.io/App-Services/)
+[URL de la demo en GitHub Pages](https://victornuneez.github.io/App-Services/) (disponibilidad sujeta al estado del despliegue).
 
 **Alcance:** los perfiles, precios, calificaciones y reseñas del catálogo son datos de ejemplo sin verificación. No se realizan contrataciones ni registros reales.
 
@@ -117,8 +117,7 @@ El [CHANGELOG](CHANGELOG.md) documenta cinco pruebas con personas, sus observaci
 
 **Solución aplicada** en `providers.html`:
 ```html
-<meta name="description" content="Encontra proveedores de servicios locales
-verificados en ServiYA. Albaniles, pintores, electricistas y más en Asunción.">
+<meta name="description" content="Catálogo demostrativo de proveedores de servicios locales en Paraguay.">
 ```
 
 **Resultado documentado:** se incorporó la descripción de página. No se presenta una medición actual de Lighthouse.
