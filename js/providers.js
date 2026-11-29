@@ -22,10 +22,6 @@ const errorState = (container) => {
     `;
 };
 
-// Funcion de delay para mostrar el estado cargando en pantalla
-const delay = (ms) => {
-    return new Promise(end => setTimeout(end, ms));
-}
 
 // Funcion que se encarga de realizar las busquedas por categorias y letras.
 const searchProviders = async (providers, container) => {
@@ -33,8 +29,8 @@ const searchProviders = async (providers, container) => {
     const input = document.getElementById("search-input");
 
     // activamos el evento input, con solo agregar una letra en el buscador se ejecutara
-    input.addEventListener("input", async () => {
-        const text = input.value.toLowerCase();
+    const filterResults = () => {
+        const text = input.value.trim().toLowerCase();
 
         // Guardamos los proveedores o proveedor que coincidan con el caracter o caracteres de la busqueda.
         const filtered = providers.filter(p => 
@@ -52,7 +48,9 @@ const searchProviders = async (providers, container) => {
             renderProviders(filtered, container);
         }
 
-    });
+    };
+    input.addEventListener("input", filterResults);
+    filterResults();
 };
 
 
@@ -63,12 +61,13 @@ const loadProviders = async () => {
     
     // Mostramos el estado de carga antes de hacer el fetch
     loadingState(container);
-    await delay(600)
 
     try {
         // Traemos el archivo JSON y Lo convertimos a objeto JSON
         const res = await fetch("data/providers.json");
+        if (!res.ok) throw new Error("No se pudo cargar el catálogo");
         const providers = await res.json();
+        if (!Array.isArray(providers)) throw new Error("Catálogo inválido");
         
         // Verificamos si providers existe y si tiene datos
         if(!providers || providers.length === 0) {
