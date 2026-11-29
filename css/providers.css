@@ -22,7 +22,7 @@
 
 .cards {
     display: grid;  /*Ordenamos las cards tipo grilla*/
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /*Crea cols automaticas que miden min280px y se estiran para ocupar espacio*/
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); /*Crea cols automaticas que miden min280px y se estiran para ocupar espacio*/
     gap: 20px;      /*crea un espacion de 20px entre los elementos*/
     margin-top: 31px; /*crea un espacio superior de 31px*/
     flex-wrap: wrap;    /*hace que las cards bajen a la siguiente fila si no entran mas, se ordena segun el tamanho de pantalla*/

@@ -4,12 +4,13 @@ const loadProviderDetail = async () => {
     const params = new URLSearchParams(window.location.search); 
     const id = params.get("id");
 
-    // Traemos los datos de los proveedores y lo convertimos en un objeto JSON
+    // Seleccionamos el contenedor y mostramos el estado de carga.
+    const container = document.getElementById("provider-detail");
+    container.textContent = "Cargando proveedor...";
     const res = await fetch("data/providers.json");
-    const providers = await res.json()
-    
-    // Seleccionamos el contenedor en donde iran los datos del proveedor
-    const container =document.getElementById("provider-detail");
+    if (!res.ok) throw new Error("No se pudo cargar el catálogo");
+    const providers = await res.json();
+    if (!Array.isArray(providers)) throw new Error("Catálogo inválido");
 
     // Buscamos el proveedor con el id que tenemos dentro del objeto JSON de proveedores
     const provider = providers.find(p => p.id === Number(id));
@@ -24,46 +25,54 @@ const loadProviderDetail = async () => {
         `;
         return;
     }
+    // Solo habilitamos WhatsApp si existe un numero de contacto real configurado.
+    const phone = typeof provider.phone === 'string' ? provider.phone.replace(/[\s()+-]/g, '') : '';
+    const contact = /^[1-9]\d{7,14}$/.test(phone)
+        ? `<a href="https://wa.me/${phone}" target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp</a>`
+        : '<p class="provider-contact-note">Contacto no disponible en esta demostración.</p>';
+
     //CARD DEL PROVEEDOR
     const card = `
         <div class="provider-detail-card">
 
-            <h2 class="provider-name">${provider.name}</h2>
-            <p class="provider-service">${provider.service}</p>
+            <h2 class="provider-name">${escapeHTML(provider.name)}</h2>
+            <p class="provider-service">${escapeHTML(provider.service)}</p>
             <p class="provider-rating">
-            ${"⭐".repeat(provider.rating)}
-            (${provider.reviews || 0} reseñas)
+            ${getStars(provider.rating)}
+            (${escapeHTML(provider.reviews || 0)} reseñas)
             </p>
-            <p class="provider-location">📍 ${provider.location || "Sin Ubicacion"}</p>
+            <p class="provider-location">📍 ${escapeHTML(provider.location || "Sin ubicación")}</p>
             
             <p class="provider-description">
-                ${provider.description || "Sin descripcion disponible"}
+                ${escapeHTML(provider.description || "Sin descripción disponible")}
             </p>
 
             <div class="provider-info-grid">
                 <div class="info-item">
                     <strong>Zonas de trabajo:</strong>
-                    <p>${provider.zones.join(", ")}</p>
+                    <p>${escapeHTML(Array.isArray(provider.zones) ? provider.zones.join(", ") : "Sin información")}</p>
                 </div>
 
                 <div class="info-item">
                     <strong>Métodos de pago:</strong>
-                    <p>${provider.payments.join(", ")}</p>
+                    <p>${escapeHTML(Array.isArray(provider.payments) ? provider.payments.join(", ") : "Sin información")}</p>
                 </div>
                 
                 <div class="info-item">
                     <strong>Precio estimado:</strong>
-                    <p>${provider.price_estimate}</p>
+                    <p>${escapeHTML(provider.price_estimate)}</p>
                 </div>
             </div>
 
-            <a href="https://wa.me/${provider.phone}" target="_blank" class="btn-primary">
-                WhatsApp
-            </a>
+            ${contact}
         </div>
     `;
 
     container.innerHTML = card;
 };
 
-loadProviderDetail();
+loadProviderDetail().catch(error => {
+    console.error(error);
+    const container = document.getElementById("provider-detail");
+    container.textContent = "No se pudo cargar el detalle del proveedor. Intentá nuevamente.";
+});

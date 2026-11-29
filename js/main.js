@@ -1,4 +1,10 @@
+// Protege las plantillas HTML cuando se insertan datos del catalogo.
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[char]);
+
 const getStars = (rating) => {
+    rating = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
     // El metodo repeat toma el caracter y lo multiplica por el valor del rating
     const stars = "★".repeat(rating);
     
@@ -20,24 +26,24 @@ const renderProviders = (list, container) => {
         // Creamos la card en HTML, repeat metodo de JS que repite un texto
         const card = `
         <div class="card">
-        <h4 class="card-title">${provider.name}</h4>
+        <h4 class="card-title">${escapeHTML(provider.name)}</h4>
         
-        <p class="card-category">${provider.service}</p>
+        <p class="card-category">${escapeHTML(provider.service)}</p>
         
         <p class="card-rating">
             ${getStars(provider.rating)}
             <span class="rating-text">
-                ${provider.rating}.0 • (${provider.reviews || 0} reseñas)
+                ${escapeHTML(provider.rating)} • (${escapeHTML(provider.reviews || 0)} reseñas)
             </span>
         </p>
 
         <p class="card-location">
-            📍 ${provider.location || "Sin ubicacion"}
+            📍 ${escapeHTML(provider.location || "Sin ubicación")}
         </p>
 
-        <p class="card-price-tag">${provider.price_estimate}</p>
+        <p class="card-price-tag">${escapeHTML(provider.price_estimate)}</p>
 
-        <a href="detail-provider.html?id=${provider.id}" class="btn-primary">Ver mas</a>
+        <a href="detail-provider.html?id=${encodeURIComponent(provider.id)}" class="btn-primary">Ver mas</a>
         </div>
         `;
         // Inserta cada card antes de la tag de cierre, asi cada card se anhade al final
@@ -51,7 +57,9 @@ const loadNavbar = async () => {
     const navbar = document.getElementById("navbar");
 
     // Traemos el archivo navbar en un objeto y pausa la funcion hasta que llegue.
+    if (!navbar) return;
     const res = await fetch("components/navbar.html");
+    if (!res.ok) throw new Error("No se pudo cargar la navegación");
 
     // Convertimos el objeto res en texto(HTML)
     const html = await res.text();
@@ -63,7 +71,9 @@ const loadNavbar = async () => {
 const loadFooter = async () => {
     const footer = document.getElementById("footer");
     
+    if (!footer) return;
     const res = await fetch("components/footer.html");
+    if (!res.ok) throw new Error("No se pudo cargar el pie de página");
 
     const html = await res.text();
 
@@ -72,8 +82,6 @@ const loadFooter = async () => {
 
 
 const loadFeaturedProviders = async () => {
-    const res = await fetch("data/providers.json");
-    const providers = await res.json();
 
     // Obtenemos el contenedor en donde pondremos los proveedores destacados
     const container = document.getElementById("featured-providers")
@@ -83,6 +91,11 @@ const loadFeaturedProviders = async () => {
         return;
     }
     
+    const res = await fetch("data/providers.json");
+    if (!res.ok) throw new Error("No se pudo cargar el catálogo");
+    const providers = await res.json();
+    if (!Array.isArray(providers)) throw new Error("Catálogo inválido");
+
     // Obtenemos los proveedores con 4 de rating
     const featured = providers.filter(p => p.rating >= 4);
     
@@ -96,6 +109,18 @@ const loadFeaturedProviders = async () => {
 
 
 
-loadNavbar();
-loadFeaturedProviders();
-loadFooter();
+loadNavbar().catch(error => {
+    console.error(error);
+    const navbar = document.getElementById("navbar");
+    if (navbar) navbar.innerHTML = '<nav class="navbar"><a href="index.html">Inicio</a><a href="providers.html">Proveedores</a><a href="register.html">Registro de demostración</a></nav>';
+});
+loadFeaturedProviders().catch(error => {
+    console.error(error);
+    const container = document.getElementById("featured-providers");
+    if (container) container.textContent = "No se pudieron cargar los proveedores destacados.";
+});
+loadFooter().catch(error => {
+    console.error(error);
+    const footer = document.getElementById("footer");
+    if (footer) footer.textContent = "ServiYA! · Proyecto de demostración";
+});

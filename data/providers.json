@@ -9,7 +9,7 @@
         "zones": ["Villa Elisa", "San Lorenzo", "Lambaré"],
         "payments": ["Efectivo", "Transferencia"],
         "price_estimate": "Desde 150.000 Gs.",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Especialista en reformas integrales y construcción de viviendas con más de 10 años de experiencia."
     },
     {
@@ -22,7 +22,7 @@
         "zones": ["Gran Asunción", "Fernando de la Mora"],
         "payments": ["Efectivo", "Transferencia", "Tarjeta"],
         "price_estimate": "Desde 45.000 Gs. por m²",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Acabados de alta calidad en interiores y exteriores utilizando las mejores técnicas de pintura."
     },
     {
@@ -35,7 +35,7 @@
         "zones": ["San Lorenzo", "Capiatá", "Luque"],
         "payments": ["Efectivo", "Giros Tigo"],
         "price_estimate": "Desde 80.000 Gs.",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Instalaciones eléctricas residenciales y comerciales seguras, bajo normas vigentes."
     },
     {
@@ -48,7 +48,7 @@
         "zones": ["Asunción", "Mariano Roque Alonso"],
         "payments": ["Efectivo"],
         "price_estimate": "Desde 70.000 Gs.",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Diseño y mantenimiento de jardines, poda de árboles y paisajismo personalizado."
     },
     {
@@ -61,7 +61,7 @@
         "zones": ["Todo el país"],
         "payments": ["Transferencia", "Tarjeta de Crédito"],
         "price_estimate": "Presupuesto personalizado",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Planificación total para bodas, cumpleaños y eventos corporativos inolvidables."
     },
     {
@@ -74,7 +74,7 @@
         "zones": ["Lambaré", "Villa Elisa", "Asunción"],
         "payments": ["Efectivo", "Transferencia"],
         "price_estimate": "Desde 35.000 Gs. por persona",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Servicio de parrillada completa para eventos sociales con carnes premium y guarniciones."
     },
     {
@@ -87,7 +87,7 @@
         "zones": ["Asunción", "Lambaré", "Fernando de la Mora"],
         "payments": ["Efectivo", "Giros", "QR"],
         "price_estimate": "Urgencias desde 120.000 Gs.",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Apertura de cerraduras, duplicado de llaves y sistemas de seguridad las 24 horas."
     },
     {
@@ -100,7 +100,7 @@
         "zones": ["Central"],
         "payments": ["Efectivo", "Transferencia"],
         "price_estimate": "Según diseño y materiales",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Fabricación de portones, rejas y estructuras metálicas a medida con gran durabilidad."
     },
     {
@@ -113,7 +113,7 @@
         "zones": ["Luque", "Areguá", "San Lorenzo"],
         "payments": ["Efectivo", "Transferencia", "QR"],
         "price_estimate": "Visita técnica 50.000 Gs.",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Detección de filtraciones y reparación de cañerías con equipos de última tecnología."
     },
     {
@@ -126,7 +126,7 @@
         "zones": ["Todo Central e Interior"],
         "payments": ["Efectivo", "Transferencia"],
         "price_estimate": "Desde 100.000 Gs. (local)",
-        "phone": "+595975123456",
+        "phone": null,
         "description": "Transporte seguro de muebles y mercaderías con personal capacitado para carga y descarga."
     }
 ]

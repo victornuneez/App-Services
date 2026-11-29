@@ -8,27 +8,23 @@ const providerRegister = () => {
         // evitamos que la pagina se recargue para no perder los datos ingresados en el formulario
         event.preventDefault();
 
-        // Guardamos los datos ingresados en el formulario en un objeto
-        const provider = {
-            name: document.getElementById("name").value,
-            service: document.getElementById("service").value,
-            zones: document.getElementById("zone").value,
-            method_payment: document.getElementById("payments").value,
-            price_estimated: document.getElementById("price_estimated").value,
-            phone: document.getElementById("phone").value,
-            location: document.getElementById("location").value,
-            description: document.getElementById("description").value
-
-        };
-
-        // Imprimimos los datos en la consola del navegador
-        console.log(provider);
-
-        // Avisamos al usuario que se registro correctamente
-        alert("Registro enviado correctamente")
-
-        // Borramos todo lo que el usuario escribio en los campos del usuario.(lo dejamos limpio)
-        form.reset();
+        // Validamos los campos requeridos sin almacenar ni enviar datos personales.
+        const requiredFields = ["name", "service", "phone", "location"];
+        for (const id of requiredFields) {
+            const field = document.getElementById(id);
+            if (!field.value.trim()) {
+                field.focus();
+                document.getElementById("register-message").textContent = "Completá los campos obligatorios.";
+                return;
+            }
+        }
+        const phone = document.getElementById("phone").value.replace(/[\s()+-]/g, "");
+        if (!/^\d{8,15}$/.test(phone)) {
+            document.getElementById("phone").focus();
+            document.getElementById("register-message").textContent = "Ingresá un teléfono válido (8 a 15 dígitos).";
+            return;
+        }
+        document.getElementById("register-message").textContent = "Formulario validado. Esta es una demostración: los datos no se guardaron ni se enviaron.";
     });
 
 };
